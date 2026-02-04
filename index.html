@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Application</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F3F4F6; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+        .loader {
+            border: 3px solid #f3f3f3; border-top: 3px solid #3b82f6; border-radius: 50%;
+            width: 20px; height: 20px; animation: spin 1s linear infinite; display: none;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl overflow-hidden fade-in">
+        
+        <div class="bg-blue-600 p-6 text-white text-center">
+            <h1 class="text-2xl font-semibold">Join Our Team</h1>
+            <p class="text-blue-100 text-sm mt-1">Please fill in your details below</p>
+        </div>
+
+        <form name="submit-to-google-sheet" class="p-8 space-y-5">
+            
+            <div>
+                <label class="block text-gray-700 text-sm font-semibold mb-1">Full Name</label>
+                <input type="text" name="Name" placeholder="John Doe" required 
+                class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-blue-500 focus:bg-white focus:outline-none transition duration-200">
+            </div>
+
+            <div>
+                <label class="block text-gray-700 text-sm font-semibold mb-1">Mobile Number</label>
+                <input type="tel" name="Mobile Number" placeholder="+91 98765 43210" required 
+                class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-blue-500 focus:bg-white focus:outline-none transition duration-200">
+            </div>
+
+            <div>
+                <label class="block text-gray-700 text-sm font-semibold mb-2">Current Status</label>
+                <div class="flex space-x-4">
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="radio" name="Status" value="Fresher" onclick="toggleFields(false)" checked class="text-blue-600 focus:ring-blue-500 h-4 w-4">
+                        <span class="text-gray-600">Fresher</span>
+                    </label>
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="radio" name="Status" value="Experienced" onclick="toggleFields(true)" class="text-blue-600 focus:ring-blue-500 h-4 w-4">
+                        <span class="text-gray-600">Experienced</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="experience-section" class="hidden space-y-5">
+                <div>
+                    <label class="block text-gray-700 text-sm font-semibold mb-1">Years of Experience</label>
+                    <input type="number" name="Years of Experience" placeholder="e.g. 2.5" step="0.1"
+                    class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-blue-500 focus:bg-white focus:outline-none transition duration-200">
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-semibold mb-1">Current Salary (CTC)</label>
+                    <input type="text" name="Current Salary" placeholder="e.g. 5 LPA"
+                    class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-blue-500 focus:bg-white focus:outline-none transition duration-200">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-gray-700 text-sm font-semibold mb-1">Expected Salary</label>
+                <input type="text" name="Expected Salary" placeholder="e.g. 8 LPA" required
+                class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:border-blue-500 focus:bg-white focus:outline-none transition duration-200">
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition duration-300 flex justify-center items-center shadow-lg transform active:scale-95">
+                <span id="btn-text">Submit Application</span>
+                <div class="loader ml-2" id="btn-loader"></div>
+            </button>
+
+        </form>
+
+        <div id="success-message" class="hidden p-8 text-center">
+            <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4">
+                <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Application Received!</h3>
+            <p class="mt-2 text-sm text-gray-500">Thank you. We have saved your details securely.</p>
+        </div>
+    </div>
+
+    <script>
+        // *** PASTE YOUR GOOGLE WEB APP URL HERE ***
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwL9Eip6iQwVz5sLjx4UVK8QApjeFDT5Cbsf6BVV1jRhDZ092ghm43i3azyVuMZb7Jc/exec';
+        
+        const form = document.forms['submit-to-google-sheet'];
+        const experienceSection = document.getElementById('experience-section');
+        const btnText = document.getElementById('btn-text');
+        const btnLoader = document.getElementById('btn-loader');
+        const successMessage = document.getElementById('success-message');
+
+        function toggleFields(isExperienced) {
+            if (isExperienced) {
+                experienceSection.classList.remove('hidden');
+                experienceSection.classList.add('fade-in');
+            } else {
+                experienceSection.classList.add('hidden');
+            }
+        }
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            
+            // UI Loading State
+            btnText.textContent = "Sending...";
+            btnLoader.style.display = "inline-block";
+
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    // Success State
+                    form.classList.add('hidden');
+                    successMessage.classList.remove('hidden');
+                    successMessage.classList.add('fade-in');
+                })
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    btnText.textContent = "Error. Try Again.";
+                    btnLoader.style.display = "none";
+                });
+        });
+    </script>
+</body>
+</html>
